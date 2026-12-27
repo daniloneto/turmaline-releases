@@ -104,6 +104,7 @@
     "brokenLink": "Nota inexistente: {{target}}",
     "imageOpen": "attachments/{{target}} — clique para abrir",
     "imageMissing": "não foi possível carregar",
+    "fromDraft": "Esta frase coincide com o rascunho da IA salvo neste dispositivo.",
     "editorHint": "live preview · edição automática · frontmatter preservado",
     "saving": "salvando…",
     "saved": "salvo",
@@ -160,7 +161,12 @@
     "relation": "Relação com esta nota",
     "replaces": "substitui: mudei de ideia",
     "createLinked": "Criar nota ligada",
-    "became": "✓ virou"
+    "became": "✓ virou",
+    "answerGone": "A nota com a sua resposta anterior não está mais no vault, então não há a que ligar esta.",
+    "relationTo": "Relação com “{{title}}”",
+    "insist": "Insistir",
+    "insisting": "Insistindo…",
+    "insistTitle": "Mais uma pergunta, sobre o ponto mais fraco da sua resposta"
   },
   "mind": {
     "title": "Mudei de ideia",
@@ -194,6 +200,58 @@
     "deleteMessage": "Apagar esta objeção? Não dá para desfazer. Se você já respondeu com uma nota, ela continua.",
     "saveError": "Não deu para gravar as objeções: {{reason}}",
     "loadError": "Não deu para ler as objeções guardadas, e o arquivo ficou como estava: {{reason}}"
+  },
+  "proposals": {
+    "title": "Propostas ({{n}})",
+    "lead": "Notas sugeridas. Nada entra no seu vault antes de você aceitar.",
+    "more": "Contexto e expansão",
+    "accept": "Aceitar",
+    "resume": "Concluir o aceite",
+    "edit": "Editar",
+    "discard": "Descartar",
+    "save": "Salvar",
+    "tags": "Tags, separadas por vírgula",
+    "notFound": "“{{title}}” não encontrada",
+    "replaceLink": "Ligar a outra nota no lugar…",
+    "removeLink": "Remover a ligação",
+    "needsNotes": "Antes de aceitar, escolha outra nota para cada uma não encontrada ou remova a ligação.",
+    "needsLink": "Uma nota nunca é arquivada sozinha. Edite a proposta e ligue pelo menos uma nota.",
+    "needsTitle": "Este título não serve como nome de nota. Edite antes de aceitar.",
+    "begun": "O aceite parou no meio. Conclua: o que já foi feito não se repete.",
+    "same": "Esta mesma nota já está no seu vault. Usar a nota existente e completar as ligações?",
+    "changed": "Já há uma nota chamada “{{title}}”, mas ela não está como o aceite deixou. Você pode ter editado, ou a gravação foi interrompida. Usar como está e completar as ligações? Se ela ficou pela metade, exclua a nota e aceite de novo.",
+    "useNote": "Usar e completar as ligações",
+    "linksFailed": "Ainda falta a ligação em: {{titles}}. A nota foi renomeada, apagada, ou não deu para ler ou gravar o arquivo. Aceitar de novo repete só o que falta.",
+    "written": "A nota já foi gravada: conclua o aceite e depois edite a própria nota.",
+    "stale": "Esta proposta mudou enquanto estava na tela, e nada foi gravado. Leia a versão nova antes de decidir.",
+    "staleEdit": "O arquivo desta proposta mudou depois que você abriu a edição, e nada foi gravado. Cancele a edição para ler a versão nova.",
+    "error": "Não deu certo: {{reason}}",
+    "loadError": "Não deu para ler a pasta de propostas: {{reason}}",
+    "unreadable": "Não deu para ler a proposta {{file}}, e o arquivo ficou como estava: {{reason}}",
+    "discardTitle": "Descartar proposta",
+    "discardMessage": "Descartar a proposta \"{{title}}\"? O arquivo dela é apagado. Não dá para desfazer.",
+    "discardMessageBegun": "Descartar a proposta \"{{title}}\"? O aceite já tinha começado: uma nota já gravada continua, e as ligações que faltam não serão feitas. Não dá para desfazer.",
+    "filed": "Nota arquivada: {{title}}"
+  },
+  "agents": {
+    "title": "Usar as notas no Claude Code (experimental)",
+    "desc": "O Claude Code pode buscar e ler as notas deste vault e propor notas novas, mesmo com o Turmaline fechado. As propostas esperam na tela inicial. Só você arquiva.",
+    "privacy": "As notas que o Claude ler, inclusive as diárias, vão para o serviço de IA que ele usa, normalmente a Anthropic. Os rascunhos ficam de fora. Se você desligar, ele perde o acesso na hora.",
+    "connect": "Conectar",
+    "connectDesc": "Rode este comando uma vez, num terminal deste computador:",
+    "try": "Depois, abra uma conversa nova no Claude Code e peça, por exemplo: “o que nas minhas notas contradiz isto?”",
+    "error": "Não deu certo: {{error}}"
+  },
+  "meaning": {
+    "title": "Busca por sentido (experimental)",
+    "desc": "Ao atritar uma ideia com suas notas, encontrar também as que falam do mesmo assunto com outras palavras ou em outro idioma.",
+    "starting": "Procurando o Ollama…",
+    "reading": "Lendo suas notas: {{done}} de {{total}}. Até terminar, o Atritar busca por palavras, como antes.",
+    "ready": "Pronto: {{total}} notas lidas.",
+    "closed": "O Ollama não respondeu neste computador. Abra o Ollama: o Turmaline tenta de novo a cada minuto. Até lá, o Atritar busca por palavras, como antes.",
+    "missing": "O Ollama está aberto, mas falta o modelo desta busca (cerca de 300 MB). Para baixar, rode isto num terminal:",
+    "failed": "O Ollama não conseguiu ler as notas. O Turmaline tenta de novo a cada minuto. Até lá, o Atritar busca por palavras, como antes.",
+    "note": "Precisa do Ollama, seja qual for o modelo escolhido acima. Esta leitura acontece neste computador. A IA que você usa no Atritar continua recebendo trechos de até 12 notas que podem ter relação."
   },
   "localAi": {
     "option": "No meu computador (Ollama, LM Studio)",
@@ -634,6 +692,13 @@
     "cancel": "Cancelar",
     "confirm": "Gerar PDF",
     "footer": "Relatório extraído em {{date}}"
+  },
+  "cards": {
+    "title": "Imprimir como cartões",
+    "buttonTitle": "Imprimir esta nota e as notas a que ela leva em cartões de papel, quatro por folha A4",
+    "preview": "Prévia dos cartões",
+    "hint": "Na janela de impressão, escolha papel A4 e escala de 100%. Depois corte nas linhas tracejadas.",
+    "confirm": "Imprimir"
   },
   "log": {
     "title": "Registro de erros",

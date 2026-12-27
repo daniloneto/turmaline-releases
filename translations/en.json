@@ -104,6 +104,7 @@
     "brokenLink": "Missing note: {{target}}",
     "imageOpen": "attachments/{{target}} — click to open",
     "imageMissing": "could not load",
+    "fromDraft": "This sentence matches the AI's draft saved on this device.",
     "editorHint": "live preview · autosave · frontmatter preserved",
     "saving": "saving…",
     "saved": "saved",
@@ -160,7 +161,12 @@
     "relation": "Relation to this note",
     "replaces": "replaces it: I changed my mind",
     "createLinked": "Create linked note",
-    "became": "✓ became"
+    "became": "✓ became",
+    "answerGone": "The note with your previous answer is no longer in the vault, so there is nothing to link this one to.",
+    "relationTo": "Relation to “{{title}}”",
+    "insist": "Insist",
+    "insisting": "Insisting…",
+    "insistTitle": "One more question, about the weakest point of your answer"
   },
   "mind": {
     "title": "I changed my mind",
@@ -194,6 +200,58 @@
     "deleteMessage": "Delete this objection? This cannot be undone. If you already answered with a note, the note stays.",
     "saveError": "Couldn't save the objections: {{reason}}",
     "loadError": "Couldn't read the objections you kept, and the file was left as it was: {{reason}}"
+  },
+  "proposals": {
+    "title": "Proposals ({{n}})",
+    "lead": "Suggested notes. Nothing goes into your vault until you accept.",
+    "more": "Context and expansion",
+    "accept": "Accept",
+    "resume": "Finish accepting",
+    "edit": "Edit",
+    "discard": "Discard",
+    "save": "Save",
+    "tags": "Tags, separated by commas",
+    "notFound": "“{{title}}” not found",
+    "replaceLink": "Link to another note instead…",
+    "removeLink": "Remove the link",
+    "needsNotes": "Before accepting, choose another note for each one not found, or remove the link.",
+    "needsLink": "A note is never filed alone. Edit the proposal and link at least one note.",
+    "needsTitle": "This title can't be a note's name. Edit it before accepting.",
+    "begun": "Accepting stopped halfway. Finish it: what is already done is not repeated.",
+    "same": "This very note is already in your vault. Use the existing note and complete the links?",
+    "changed": "A note called “{{title}}” is there, but it is not as accepting left it. You may have edited it, or it was cut short. Use it as it is and complete the links? If it was cut short, delete it and accept again.",
+    "useNote": "Use it and complete the links",
+    "linksFailed": "The link is still missing in: {{titles}}. The note was renamed or deleted, or its file couldn't be read or written. Accepting again repeats only what is missing.",
+    "written": "The note is already written: finish accepting, then edit the note itself.",
+    "stale": "This proposal changed while it was on screen, and nothing was written. Read the new version before deciding.",
+    "staleEdit": "This proposal's file changed after you began editing, and nothing was written. Cancel the edit to read the new version.",
+    "error": "It didn't work: {{reason}}",
+    "loadError": "Couldn't read the proposals folder: {{reason}}",
+    "unreadable": "Couldn't read the proposal {{file}}, and the file was left as it was: {{reason}}",
+    "discardTitle": "Discard proposal",
+    "discardMessage": "Discard the proposal \"{{title}}\"? Its file is erased. This cannot be undone.",
+    "discardMessageBegun": "Discard the proposal \"{{title}}\"? Accepting it had begun: a note already written stays, and the links still missing won't be made. This cannot be undone.",
+    "filed": "Note filed: {{title}}"
+  },
+  "agents": {
+    "title": "Use your notes in Claude Code (experimental)",
+    "desc": "Claude Code can search and read the notes in this vault and propose new ones, even with Turmaline closed. Proposals wait on the start screen. Only you file them.",
+    "privacy": "The notes Claude reads, daily notes included, go to the AI service it uses, normally Anthropic. Drafts are left out. If you turn this off, it loses access right away.",
+    "connect": "Connect",
+    "connectDesc": "Run this command once, in a terminal on this computer:",
+    "try": "Then open a new conversation in Claude Code and ask, for example: “what in my notes contradicts this?”",
+    "error": "That didn't work: {{error}}"
+  },
+  "meaning": {
+    "title": "Search by meaning (experimental)",
+    "desc": "When you clash an idea with your notes, also find the ones on the same subject written in other words, or in another language.",
+    "starting": "Looking for Ollama…",
+    "reading": "Reading your notes: {{done}} of {{total}}. Until it finishes, Clash searches by words, as before.",
+    "ready": "Ready: {{total}} notes read.",
+    "closed": "Ollama didn't answer on this computer. Open it: Turmaline tries again every minute. Until then, Clash searches by words, as before.",
+    "missing": "Ollama is open, but the model for this search is missing (about 300 MB). Download it by running this in a terminal:",
+    "failed": "Ollama could not read the notes. Turmaline tries again every minute. Until then, Clash searches by words, as before.",
+    "note": "Needs Ollama, whichever model you chose above. This reading happens on this computer. The AI you use in Clash still gets excerpts of up to 12 notes that may be related."
   },
   "localAi": {
     "option": "On my computer (Ollama, LM Studio)",
@@ -634,6 +692,13 @@
     "cancel": "Cancel",
     "confirm": "Generate PDF",
     "footer": "Report exported on {{date}}"
+  },
+  "cards": {
+    "title": "Print as cards",
+    "buttonTitle": "Print this note and the notes it leads to on paper cards, four to an A4 sheet",
+    "preview": "Preview of the cards",
+    "hint": "In the print window, choose A4 paper and 100% scale. Then cut along the dashed lines.",
+    "confirm": "Print"
   },
   "log": {
     "title": "Error log",
